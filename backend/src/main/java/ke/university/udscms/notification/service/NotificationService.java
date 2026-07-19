@@ -1,5 +1,6 @@
 package ke.university.udscms.notification.service;
 
+import ke.university.udscms.audit.service.AuditService;
 import ke.university.udscms.authentication.entity.UserAccount;
 import ke.university.udscms.authentication.repository.UserAccountRepository;
 import ke.university.udscms.notification.entity.Notification;
@@ -31,13 +32,16 @@ public class NotificationService {
     private final NotificationRepository notificationRepository;
     private final UserAccountRepository userAccountRepository;
     private final JavaMailSender mailSender;
+    private final AuditService auditService;
 
     public NotificationService(NotificationRepository notificationRepository,
                                 UserAccountRepository userAccountRepository,
-                                JavaMailSender mailSender) {
+                                JavaMailSender mailSender,
+                                AuditService auditService) {
         this.notificationRepository = notificationRepository;
         this.userAccountRepository = userAccountRepository;
         this.mailSender = mailSender;
+        this.auditService = auditService;
     }
 
     @Transactional
@@ -70,19 +74,23 @@ public class NotificationService {
         }
     }
 
+    @Transactional
     public void markRead(UUID notificationId, UUID userId) {
         notificationRepository.findById(notificationId).ifPresent(n -> {
             if (n.getUserId().equals(userId)) {
                 n.setReadStatus(true);
                 notificationRepository.save(n);
+                auditService.record("NOTIFICATION", "NOTIFICATION_READ", "NOTIFICATION", notificationId);
             }
         });
     }
 
+    @Transactional
     public void delete(UUID notificationId, UUID userId) {
         notificationRepository.findById(notificationId).ifPresent(n -> {
             if (n.getUserId().equals(userId)) {
                 notificationRepository.deleteById(notificationId);
+                auditService.record("NOTIFICATION", "NOTIFICATION_DELETED", "NOTIFICATION", notificationId);
             }
         });
     }
