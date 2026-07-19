@@ -12,6 +12,7 @@ import FinanceImportPage from '@/pages/FinanceImportPage';
 import UserManagementPage from '@/pages/UserManagementPage';
 import AuditDashboardPage from '@/pages/AuditDashboardPage';
 import UserProfilePage from '@/pages/UserProfilePage';
+import NotificationsPage from '@/pages/NotificationsPage';
 import PlaceholderPage from '@/pages/PlaceholderPage';
 
 export default function App() {
@@ -49,7 +50,7 @@ export default function App() {
           </Route>
 
           <Route path="/reports" element={<PlaceholderPage title="Reports" />} />
-          <Route path="/notifications" element={<PlaceholderPage title="Notifications" />} />
+          <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/settings" element={<UserProfilePage />} />
         </Route>
       </Route>

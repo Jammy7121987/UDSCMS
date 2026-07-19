@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useNavigate, Link as RouterLink } from 'react-router-dom';
 import {
   AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton,
@@ -13,15 +13,30 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { useAppDispatch, useAppSelector } from '@/hooks/redux';
 import { logout } from '@/authentication/authSlice';
+import { notificationService } from '@/services/notificationService';
 
 const DRAWER_WIDTH = 240;
 
 export default function AppLayout() {
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [unreadCount, setUnreadCount] = useState(0);
   const user = useAppSelector((state) => state.auth.user);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadUnreadCount = () => {
+      notificationService
+        .getUnreadCount()
+        .then((count) => { if (!cancelled) setUnreadCount(count); })
+        .catch(() => { /* non-fatal: header badge simply stays at last known value */ });
+    };
+    loadUnreadCount();
+    const interval = setInterval(loadUnreadCount, 60000);
+    return () => { cancelled = true; clearInterval(interval); };
+  }, []);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -53,8 +68,8 @@ export default function AppLayout() {
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
             UDSCMS
           </Typography>
-          <IconButton color="inherit">
-            <Badge color="warning" variant="dot">
+          <IconButton color="inherit" onClick={() => navigate('/notifications')}>
+            <Badge color="warning" badgeContent={unreadCount} max={99}>
               <NotificationsIcon />
             </Badge>
           </IconButton>
