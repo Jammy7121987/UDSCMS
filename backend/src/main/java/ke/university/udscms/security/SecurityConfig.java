@@ -62,6 +62,10 @@ public class SecurityConfig {
                         .requestMatchers("/students/profile").hasRole("STUDENT")
                         .requestMatchers("/clearance-requests/**").hasAnyRole("STUDENT", "DEPARTMENT_OFFICER", "FINANCE_OFFICER", "REGISTRAR", "ADMINISTRATOR")
 
+                        // Self-service profile (SCR-022) - any authenticated user, all roles.
+                        // Must precede the broader "/users/**" Administrator-only rule below.
+                        .requestMatchers("/users/me").authenticated()
+
                         // Graduation / Registrar
                         .requestMatchers("/graduation-cohorts/**", "/clearance-sessions/**").hasAnyRole("REGISTRAR", "ADMINISTRATOR")
                         .requestMatchers("/registrar/**").hasAnyRole("REGISTRAR", "ADMINISTRATOR")

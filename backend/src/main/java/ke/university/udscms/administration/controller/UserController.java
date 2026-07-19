@@ -6,6 +6,7 @@ import ke.university.udscms.administration.dto.UpdateUserRequest;
 import ke.university.udscms.administration.dto.UserResponse;
 import ke.university.udscms.administration.service.UserManagementService;
 import ke.university.udscms.common.dto.PageResponse;
+import ke.university.udscms.security.CurrentUser;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,6 +25,17 @@ public class UserController {
 
     public UserController(UserManagementService userManagementService) {
         this.userManagementService = userManagementService;
+    }
+
+    /**
+     * SCR-022 User Profile. Any authenticated user may view their own
+     * account — distinct from GET /users/{id} which is Administrator-only
+     * (see SecurityConfig: "/users/me" is permitted before the broader
+     * "/users/**" Administrator rule).
+     */
+    @GetMapping("/me")
+    public ResponseEntity<UserResponse> me() {
+        return ResponseEntity.ok(userManagementService.getById(CurrentUser.getCurrentUserId()));
     }
 
     @GetMapping

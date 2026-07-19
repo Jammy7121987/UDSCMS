@@ -11,7 +11,6 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
-import ImportExportIcon from '@mui/icons-material/ImportExport';
 import { useAppDispatch, useAppSelector } from '@/hooks/redux';
 import { logout } from '@/authentication/authSlice';
 
@@ -29,18 +28,20 @@ export default function AppLayout() {
     navigate('/login');
   };
 
-  const canExchangeData = user?.roles.some((role) =>
-    ['ADMINISTRATOR', 'REGISTRAR', 'FINANCE_OFFICER'].includes(role),
-  );
-
   const navItems = [
-    { label: 'Dashboard', icon: <DashboardIcon />, to: '/dashboard' },
-    { label: 'Clearance', icon: <AssignmentIcon />, to: '/clearance' },
-    ...(canExchangeData ? [{ label: 'Data Exchange', icon: <ImportExportIcon />, to: '/data-exchange' }] : []),
-    { label: 'Reports', icon: <BarChartIcon />, to: '/reports' },
-    { label: 'Notifications', icon: <NotificationsIcon />, to: '/notifications' },
-    { label: 'Settings', icon: <SettingsIcon />, to: '/settings' },
-  ];
+    { label: 'Dashboard', icon: <DashboardIcon />, to: '/dashboard', roles: null },
+    { label: 'My Clearance', icon: <AssignmentIcon />, to: '/clearance', roles: ['STUDENT'] },
+    { label: 'Department Queue', icon: <AssignmentIcon />, to: '/department', roles: ['DEPARTMENT_OFFICER', 'ADMINISTRATOR'] },
+    { label: 'Finance Queue', icon: <AssignmentIcon />, to: '/finance', roles: ['FINANCE_OFFICER', 'ADMINISTRATOR'] },
+    { label: 'Registrar Queue', icon: <AssignmentIcon />, to: '/registrar', roles: ['REGISTRAR', 'ADMINISTRATOR'] },
+    { label: 'Import Students', icon: <AssignmentIcon />, to: '/imports/students', roles: ['REGISTRAR', 'ADMINISTRATOR'] },
+    { label: 'Import Finance', icon: <AssignmentIcon />, to: '/imports/finance', roles: ['FINANCE_OFFICER', 'ADMINISTRATOR'] },
+    { label: 'Reports', icon: <BarChartIcon />, to: '/reports', roles: ['REGISTRAR', 'FINANCE_OFFICER', 'DEPARTMENT_OFFICER', 'ADMINISTRATOR', 'INTERNAL_AUDITOR'] },
+    { label: 'Users', icon: <SettingsIcon />, to: '/administration/users', roles: ['ADMINISTRATOR'] },
+    { label: 'Audit Log', icon: <SettingsIcon />, to: '/audit', roles: ['INTERNAL_AUDITOR', 'ADMINISTRATOR'] },
+    { label: 'Notifications', icon: <NotificationsIcon />, to: '/notifications', roles: null },
+    { label: 'My Profile', icon: <SettingsIcon />, to: '/settings', roles: null },
+  ].filter((item) => !item.roles || item.roles.some((r) => user?.roles.includes(r)));
 
   return (
     <Box sx={{ display: 'flex' }}>
