@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 7 — Department APIs (DEP-001..DEP-006).
+ * UDSCMS-009 Section 7 â€” Department APIs (DEP-001..DEP-006).
  */
 @RestController
 @RequestMapping("/department")

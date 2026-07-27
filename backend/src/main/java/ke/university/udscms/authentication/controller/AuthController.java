@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * UDSCMS-009 Section 3 — Authentication API.
+ * UDSCMS-009 Section 3 â€” Authentication API.
  */
 @RestController
 @RequestMapping("/auth")

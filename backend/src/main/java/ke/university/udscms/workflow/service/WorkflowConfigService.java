@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Workflow Configuration — FR-064 Configure Workflow, UC-017 (UDSCMS-004),
+ * Workflow Configuration â€” FR-064 Configure Workflow, UC-017 (UDSCMS-004),
  * SCR-016 Workflow Configuration. Definitions are version-controlled
  * (BR-012, UDSCMS-008 Section 18): publishing a version deactivates the
  * previously active version so new requests pick up the new definition

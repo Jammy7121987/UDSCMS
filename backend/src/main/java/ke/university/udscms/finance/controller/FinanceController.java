@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 8 — Finance APIs (FIN-001..FIN-004).
+ * UDSCMS-009 Section 8 â€” Finance APIs (FIN-001..FIN-004).
  */
 @RestController
 @RequestMapping("/finance")

@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * UDSCMS-009 Section 12 — Reports API (REP-001..REP-005), FR-060
+ * UDSCMS-009 Section 12 â€” Reports API (REP-001..REP-005), FR-060
  * "Export reports to Excel and PDF" (Excel implemented here; PDF export
  * follows the same certificate-rendering approach used in the Registrar
  * module and can be added per report as needed).

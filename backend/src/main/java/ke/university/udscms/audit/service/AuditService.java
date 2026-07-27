@@ -15,7 +15,7 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import java.util.UUID;
 
 /**
- * SUC-006 "Write Audit Log" — the internal system use case identified in
+ * SUC-006 "Write Audit Log" â€” the internal system use case identified in
  * the UDSCMS-004 architect's review. Every workflow action, approval,
  * import, login, and configuration change is written here as an
  * immutable record (UDSCMS-013 Section 15).

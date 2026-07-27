@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 11 — Administration API (users). SCR-013 User Management.
+ * UDSCMS-009 Section 11 â€” Administration API (users). SCR-013 User Management.
  */
 @RestController
 @RequestMapping("/users")
@@ -29,7 +29,7 @@ public class UserController {
 
     /**
      * SCR-022 User Profile. Any authenticated user may view their own
-     * account — distinct from GET /users/{id} which is Administrator-only
+     * account â€” distinct from GET /users/{id} which is Administrator-only
      * (see SecurityConfig: "/users/me" is permitted before the broader
      * "/users/**" Administrator rule).
      */

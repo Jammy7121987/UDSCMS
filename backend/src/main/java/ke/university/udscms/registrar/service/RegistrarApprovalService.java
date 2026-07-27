@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.UUID;
 
 /**
- * Registrar Module — Module G (UDSCMS-003 FR-047..FR-050, UDSCMS-004 UC-015
+ * Registrar Module â€” Module G (UDSCMS-003 FR-047..FR-050, UDSCMS-004 UC-015
  * Registrar Final Approval). Approval of the final workflow stage
  * automatically triggers certificate generation (SUC-004, TR-004).
  */
@@ -47,7 +47,7 @@ public class RegistrarApprovalService {
         return PageResponse.from(page.map(this::toResponse));
     }
 
-    /** RGR-002 Final Approval — auto-generates the certificate once the workflow reaches CLEARED. */
+    /** RGR-002 Final Approval â€” auto-generates the certificate once the workflow reaches CLEARED. */
     @Transactional
     public Certificate approve(UUID taskId, String remarks) {
         WorkflowTask task = workflowTaskRepository.findById(taskId)

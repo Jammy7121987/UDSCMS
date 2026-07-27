@@ -20,7 +20,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
- * Finance Module — Module F (UDSCMS-003 FR-043..FR-046, UDSCMS-004
+ * Finance Module â€” Module F (UDSCMS-003 FR-043..FR-046, UDSCMS-004
  * UC-013 Finance Approval, UC-014 Finance Rejection). Finance review only
  * becomes reachable once all mandatory departmental approvals are complete
  * (BR-006), which the Workflow Engine already guarantees by only creating
@@ -63,7 +63,7 @@ public class FinanceApprovalService {
         workflowEngineService.recordDecision(taskId, CurrentUser.getCurrentUserId(), "APPROVED", remarks);
     }
 
-    /** FIN-004 Reject — typically for an outstanding balance (UC-013 alternative flow). */
+    /** FIN-004 Reject â€” typically for an outstanding balance (UC-013 alternative flow). */
     @Transactional
     public void reject(UUID taskId, String remarks) {
         workflowEngineService.recordDecision(taskId, CurrentUser.getCurrentUserId(), "REJECTED", remarks);

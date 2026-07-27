@@ -4,7 +4,7 @@ import {
   Checkbox, Button, Stack, Chip, CircularProgress, Alert, Toolbar,
 } from '@mui/material';
 import { departmentService } from '@/services/departmentService';
-import { WorkflowTaskResponse } from '@/types/workflow';
+import { WorkflowTaskResponse } from '@/types/workflows';
 import DecisionDialog from '@/components/DecisionDialog';
 
 const statusColor = (status: string): 'success' | 'error' | 'warning' | 'default' => {

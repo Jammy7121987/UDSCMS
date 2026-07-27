@@ -1,31 +1,24 @@
-import { useEffect, useState, useCallback } from 'react';
+﻿import { useEffect, useState, useCallback } from 'react';
 import {
   Box, Typography, Paper, Table, TableHead, TableRow, TableCell, TableBody,
   Button, Chip, CircularProgress, Alert, Dialog, DialogTitle, DialogContent,
   DialogActions, TextField, Stack, MenuItem, Select, OutlinedInput, Checkbox,
-  ListItemText, InputLabel, FormControl, IconButton, Tooltip,
+  ListItemText, InputLabel, FormControl, IconButton, Tooltip, TablePagination,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import LockResetIcon from '@mui/icons-material/LockReset';
 import BlockIcon from '@mui/icons-material/Block';
-import { apiClient } from '@/services/apiClient';
-import { PageResponse } from '@/types/workflow';
-
-interface UserResponse {
-  id: string;
-  username: string;
-  fullName: string;
-  email: string;
-  departmentName: string | null;
-  roles: string[];
-  active: boolean;
-  lastLogin: string | null;
-}
+import { userAdminService } from '@/services/userAdminService';
+import { UserResponse } from '@/types/administration';
 
 const ALL_ROLES = ['STUDENT', 'DEPARTMENT_OFFICER', 'FINANCE_OFFICER', 'REGISTRAR', 'ADMINISTRATOR', 'INTERNAL_AUDITOR'];
 
 export default function UserManagementPage() {
   const [users, setUsers] = useState<UserResponse[]>([]);
+  const [totalElements, setTotalElements] = useState(0);
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [tempPassword, setTempPassword] = useState<string | null>(null);
@@ -39,12 +32,15 @@ export default function UserManagementPage() {
 
   const loadUsers = useCallback(() => {
     setLoading(true);
-    apiClient
-      .get<PageResponse<UserResponse>>('/users', { params: { size: 50 } })
-      .then((res) => setUsers(res.data.content))
+    userAdminService
+      .searchUsers(search || undefined, page, rowsPerPage)
+      .then((res) => {
+        setUsers(res.content);
+        setTotalElements(res.totalElements);
+      })
       .catch(() => setError('Unable to load users.'))
       .finally(() => setLoading(false));
-  }, []);
+  }, [search, page, rowsPerPage]);
 
   useEffect(() => { loadUsers(); }, [loadUsers]);
 
@@ -56,7 +52,7 @@ export default function UserManagementPage() {
     setSubmitting(true);
     setError(null);
     try {
-      await apiClient.post('/users', { username, fullName, email, roles });
+      await userAdminService.createUser({ username, fullName, email, roles });
       setDialogOpen(false);
       resetForm();
       loadUsers();
@@ -68,13 +64,13 @@ export default function UserManagementPage() {
   };
 
   const handleDeactivate = async (id: string) => {
-    await apiClient.patch(`/users/${id}/deactivate`);
+    await userAdminService.deactivateUser(id);
     loadUsers();
   };
 
   const handleResetPassword = async (id: string) => {
-    const { data } = await apiClient.post<{ temporaryPassword: string }>(`/users/${id}/reset-password`);
-    setTempPassword(data.temporaryPassword);
+    const res = await userAdminService.resetPassword(id);
+    setTempPassword(res.temporaryPassword);
   };
 
   return (
@@ -82,17 +78,25 @@ export default function UserManagementPage() {
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
         <Box>
           <Typography variant="h5" fontWeight={600}>User Management</Typography>
-          <Typography variant="body2" color="text.secondary">FR-061, FR-062, FR-067</Typography>
+          <Typography variant="body2" color="text.secondary">FR-061, FR-062, FR-067, SCR-013</Typography>
         </Box>
         <Button variant="contained" startIcon={<AddIcon />} onClick={() => setDialogOpen(true)}>
           Add User
         </Button>
       </Stack>
 
+      <TextField
+        label="Search users"
+        value={search}
+        onChange={(e) => { setSearch(e.target.value); setPage(0); }}
+        size="small"
+        sx={{ mb: 2, width: 320 }}
+      />
+
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
       {tempPassword && (
         <Alert severity="info" sx={{ mb: 2 }} onClose={() => setTempPassword(null)}>
-          Temporary password: <strong>{tempPassword}</strong> — share this securely with the user.
+          Temporary password: <strong>{tempPassword}</strong> â€” share this securely with the user.
         </Alert>
       )}
 
@@ -100,47 +104,61 @@ export default function UserManagementPage() {
         {loading ? (
           <Box sx={{ p: 4, textAlign: 'center' }}><CircularProgress /></Box>
         ) : (
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Username</TableCell>
-                <TableCell>Full Name</TableCell>
-                <TableCell>Email</TableCell>
-                <TableCell>Department</TableCell>
-                <TableCell>Roles</TableCell>
-                <TableCell>Status</TableCell>
-                <TableCell align="right">Actions</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {users.map((u) => (
-                <TableRow key={u.id} hover>
-                  <TableCell>{u.username}</TableCell>
-                  <TableCell>{u.fullName}</TableCell>
-                  <TableCell>{u.email}</TableCell>
-                  <TableCell>{u.departmentName ?? '—'}</TableCell>
-                  <TableCell>
-                    {u.roles.map((r) => <Chip key={r} label={r} size="small" sx={{ mr: 0.5, mb: 0.5 }} />)}
-                  </TableCell>
-                  <TableCell>
-                    <Chip label={u.active ? 'Active' : 'Inactive'} color={u.active ? 'success' : 'default'} size="small" />
-                  </TableCell>
-                  <TableCell align="right">
-                    <Tooltip title="Reset Password">
-                      <IconButton size="small" onClick={() => handleResetPassword(u.id)}>
-                        <LockResetIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title="Deactivate">
-                      <IconButton size="small" onClick={() => handleDeactivate(u.id)} disabled={!u.active}>
-                        <BlockIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  </TableCell>
+          <>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>Username</TableCell>
+                  <TableCell>Full Name</TableCell>
+                  <TableCell>Email</TableCell>
+                  <TableCell>Department</TableCell>
+                  <TableCell>Roles</TableCell>
+                  <TableCell>Status</TableCell>
+                  <TableCell align="right">Actions</TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHead>
+              <TableBody>
+                {users.length === 0 && (
+                  <TableRow><TableCell colSpan={7} align="center">No users found.</TableCell></TableRow>
+                )}
+                {users.map((u) => (
+                  <TableRow key={u.id} hover>
+                    <TableCell>{u.username}</TableCell>
+                    <TableCell>{u.fullName}</TableCell>
+                    <TableCell>{u.email}</TableCell>
+                    <TableCell>{u.departmentName ?? 'â€”'}</TableCell>
+                    <TableCell>
+                      {u.roles.map((r) => <Chip key={r} label={r} size="small" sx={{ mr: 0.5, mb: 0.5 }} />)}
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={u.active ? 'Active' : 'Inactive'} color={u.active ? 'success' : 'default'} size="small" />
+                    </TableCell>
+                    <TableCell align="right">
+                      <Tooltip title="Reset Password">
+                        <IconButton size="small" onClick={() => handleResetPassword(u.id)}>
+                          <LockResetIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                      <Tooltip title="Deactivate">
+                        <IconButton size="small" onClick={() => handleDeactivate(u.id)} disabled={!u.active}>
+                          <BlockIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <TablePagination
+              component="div"
+              count={totalElements}
+              page={page}
+              onPageChange={(_e, newPage) => setPage(newPage)}
+              rowsPerPage={rowsPerPage}
+              onRowsPerPageChange={(e) => { setRowsPerPage(parseInt(e.target.value, 10)); setPage(0); }}
+              rowsPerPageOptions={[5, 10, 25, 50]}
+            />
+          </>
         )}
       </Paper>
 

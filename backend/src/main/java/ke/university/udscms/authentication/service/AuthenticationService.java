@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Implements Module A — Authentication (UDSCMS-003 FR-001..FR-006) and
+ * Implements Module A â€” Authentication (UDSCMS-003 FR-001..FR-006) and
  * UC-001/UC-002 (UDSCMS-004). Enforces account lockout after five
  * consecutive failed attempts (FR-003, BR-010) and records every login
  * attempt to the audit trail (FR-068).

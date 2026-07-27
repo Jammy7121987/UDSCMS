@@ -2,8 +2,10 @@ package ke.university.udscms.administration.controller;
 
 import jakarta.validation.Valid;
 import ke.university.udscms.administration.dto.ProgrammeRequest;
-import ke.university.udscms.administration.entity.Programme;
+import ke.university.udscms.administration.dto.ProgrammeResponse;
 import ke.university.udscms.administration.service.ProgrammeService;
+import ke.university.udscms.common.dto.PageResponse;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,17 +27,30 @@ public class ProgrammeController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Programme>> list() {
+    public ResponseEntity<List<ProgrammeResponse>> list() {
         return ResponseEntity.ok(programmeService.list());
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<PageResponse<ProgrammeResponse>> search(
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) UUID departmentId,
+            Pageable pageable) {
+        return ResponseEntity.ok(programmeService.search(search, departmentId, pageable));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProgrammeResponse> getById(@PathVariable UUID id) {
+        return ResponseEntity.ok(programmeService.getById(id));
+    }
+
     @PostMapping
-    public ResponseEntity<Programme> create(@Valid @RequestBody ProgrammeRequest request) {
+    public ResponseEntity<ProgrammeResponse> create(@Valid @RequestBody ProgrammeRequest request) {
         return ResponseEntity.status(201).body(programmeService.create(request));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Programme> update(@PathVariable UUID id, @Valid @RequestBody ProgrammeRequest request) {
+    public ResponseEntity<ProgrammeResponse> update(@PathVariable UUID id, @Valid @RequestBody ProgrammeRequest request) {
         return ResponseEntity.ok(programmeService.update(id, request));
     }
 

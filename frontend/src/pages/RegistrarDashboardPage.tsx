@@ -4,7 +4,7 @@ import {
   Button, Chip, CircularProgress, Alert,
 } from '@mui/material';
 import { apiClient } from '@/services/apiClient';
-import { WorkflowTaskResponse, PageResponse } from '@/types/workflow';
+import { WorkflowTaskResponse, PageResponse } from '@/types/workflows';
 import DecisionDialog from '@/components/DecisionDialog';
 
 export default function RegistrarDashboardPage() {

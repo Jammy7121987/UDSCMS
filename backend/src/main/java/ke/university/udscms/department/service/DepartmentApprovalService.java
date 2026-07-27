@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Department Module — Module E (UDSCMS-003 FR-033..FR-040, UDSCMS-004
+ * Department Module â€” Module E (UDSCMS-003 FR-033..FR-040, UDSCMS-004
  * UC-010 Approve, UC-011 Reject, UC-012 Bulk Approval).
  */
 @Service
@@ -62,7 +62,7 @@ public class DepartmentApprovalService {
         workflowEngineService.recordDecision(taskId, CurrentUser.getCurrentUserId(), "REJECTED", remarks);
     }
 
-    /** DEP-005 Bulk Approval — FR-039: bulk approval generates individual approval records. */
+    /** DEP-005 Bulk Approval â€” FR-039: bulk approval generates individual approval records. */
     @Transactional
     public List<UUID> bulkApprove(List<UUID> taskIds, String remarks) {
         UUID officerId = CurrentUser.getCurrentUserId();

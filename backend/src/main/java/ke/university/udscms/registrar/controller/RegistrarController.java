@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 9 — Registrar APIs (RGR-001..RGR-004).
+ * UDSCMS-009 Section 9 â€” Registrar APIs (RGR-001..RGR-004).
  */
 @RestController
 @RequestMapping("/registrar")

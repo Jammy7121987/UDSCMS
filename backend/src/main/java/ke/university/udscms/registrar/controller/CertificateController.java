@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 4 — STD-005 Download Certificate, plus a public
+ * UDSCMS-009 Section 4 â€” STD-005 Download Certificate, plus a public
  * verification endpoint backing the QR code printed on each certificate
  * (UDSCMS-013 Section 19: "Digital Verification URL").
  */

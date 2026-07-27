@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Clearance Module — student-facing clearance request lifecycle
+ * Clearance Module â€” student-facing clearance request lifecycle
  * (UDSCMS-003 Module C/D, UDSCMS-004 UC-007/UC-008/UC-009).
  */
 @Service

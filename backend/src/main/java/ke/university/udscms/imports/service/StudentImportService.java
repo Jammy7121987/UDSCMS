@@ -31,7 +31,7 @@ import java.security.SecureRandom;
 import java.util.*;
 
 /**
- * Module C support — Student Excel Import (UDSCMS-003 FR-010..FR-013,
+ * Module C support â€” Student Excel Import (UDSCMS-003 FR-010..FR-013,
  * UDSCMS-004 UC-005, UDSCMS-013 Section 18 Excel Import Security).
  * <p>
  * Expected worksheet columns (row 1 header, VR-004):

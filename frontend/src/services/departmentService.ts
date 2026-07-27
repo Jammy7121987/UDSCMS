@@ -1,5 +1,5 @@
 import { apiClient } from '@/services/apiClient';
-import { PageResponse, WorkflowTaskResponse } from '@/types/workflow';
+import { PageResponse, WorkflowTaskResponse } from '@/types/workflows';
 
 /**
  * Department Module API service (UDSCMS-009 Section 7 — DEP-001..DEP-006).

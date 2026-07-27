@@ -4,7 +4,7 @@ import {
   TextField, Stack, Button, CircularProgress, Chip,
 } from '@mui/material';
 import { apiClient } from '@/services/apiClient';
-import { PageResponse } from '@/types/workflow';
+import { PageResponse } from '@/types/workflows';
 
 interface AuditLog {
   auditId: string;

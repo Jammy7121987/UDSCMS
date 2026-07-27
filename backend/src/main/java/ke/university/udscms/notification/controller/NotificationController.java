@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 14 — Notification API.
+ * UDSCMS-009 Section 14 â€” Notification API.
  */
 @RestController
 @RequestMapping("/notifications")

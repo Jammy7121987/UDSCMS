@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Reporting Module — Module I (UDSCMS-003 FR-055..FR-060, UDSCMS-004
+ * Reporting Module â€” Module I (UDSCMS-003 FR-055..FR-060, UDSCMS-004
  * UC-020 Generate Reports). Read-only aggregate queries backing the
  * operational and management dashboards (SCR-002, SCR-005, SCR-007,
  * SCR-009, SCR-012, SCR-019).

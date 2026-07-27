@@ -22,7 +22,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * The Workflow Engine — the core module of UDSCMS (UDSCMS-008). Executes
+ * The Workflow Engine â€” the core module of UDSCMS (UDSCMS-008). Executes
  * configurable, sequential/parallel approval workflows without hard-coded
  * business logic (BR-012, FR-023..FR-032).
  * <p>
@@ -162,7 +162,7 @@ public class WorkflowEngineService {
                 .orElse(-1);
 
         if (currentSequence == -1) {
-            return; // No pending tasks remain at all — nothing left to evaluate defensively
+            return; // No pending tasks remain at all â€” nothing left to evaluate defensively
         }
 
         List<WorkflowTask> tasksAtCurrentSequence = instanceTasks.stream()

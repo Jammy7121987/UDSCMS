@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Registrar Module — Graduation Cohorts and Clearance Sessions.
+ * Registrar Module â€” Graduation Cohorts and Clearance Sessions.
  * FR-007 Create Graduation Cohort, FR-008 Create Clearance Session,
  * FR-009 Open/Close Clearance Session (UC-003, UC-004).
  */

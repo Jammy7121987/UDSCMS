@@ -24,7 +24,7 @@ import java.math.BigDecimal;
 import java.util.*;
 
 /**
- * Module F support — Finance Excel Import (UDSCMS-003 FR-041/FR-042,
+ * Module F support â€” Finance Excel Import (UDSCMS-003 FR-041/FR-042,
  * UDSCMS-004 UC-006). Expected columns (row 1 header):
  * RegistrationNumber | OutstandingBalance | Currency (optional, default KES)
  */

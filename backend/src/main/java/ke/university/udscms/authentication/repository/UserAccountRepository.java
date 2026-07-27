@@ -24,4 +24,6 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, UUID> 
            "(:search IS NULL OR LOWER(u.username) LIKE LOWER(CONCAT('%', :search, '%')) " +
            "OR LOWER(u.fullName) LIKE LOWER(CONCAT('%', :search, '%')))")
     Page<UserAccount> search(@Param("search") String search, Pageable pageable);
+
+    long countByRoles_RoleIdAndDeletedFalse(UUID roleId);
 }

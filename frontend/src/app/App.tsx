@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+﻿import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from '@/routes/ProtectedRoute';
 import AppLayout from '@/app/AppLayout';
 import LoginPage from '@/pages/LoginPage';
@@ -13,6 +13,12 @@ import UserManagementPage from '@/pages/UserManagementPage';
 import AuditDashboardPage from '@/pages/AuditDashboardPage';
 import UserProfilePage from '@/pages/UserProfilePage';
 import NotificationsPage from '@/pages/NotificationsPage';
+import AdministrationDashboardPage from '@/pages/AdministrationDashboardPage';
+import RoleManagementPage from '@/pages/RoleManagementPage';
+import PermissionManagementPage from '@/pages/PermissionManagementPage';
+import SchoolManagementPage from '@/pages/SchoolManagementPage';
+import DepartmentManagementPage from '@/pages/DepartmentManagementPage';
+import ProgrammeManagementPage from '@/pages/ProgrammeManagementPage';
 import PlaceholderPage from '@/pages/PlaceholderPage';
 
 export default function App() {
@@ -40,9 +46,14 @@ export default function App() {
           </Route>
 
           <Route element={<ProtectedRoute allowedRoles={['ADMINISTRATOR']} />}>
+            <Route path="/administration" element={<AdministrationDashboardPage />} />
             <Route path="/administration/users" element={<UserManagementPage />} />
+            <Route path="/administration/roles" element={<RoleManagementPage />} />
+            <Route path="/administration/permissions" element={<PermissionManagementPage />} />
+            <Route path="/administration/schools" element={<SchoolManagementPage />} />
+            <Route path="/administration/departments" element={<DepartmentManagementPage />} />
+            <Route path="/administration/programmes" element={<ProgrammeManagementPage />} />
             <Route path="/administration/workflow" element={<PlaceholderPage title="Workflow Configuration" />} />
-            <Route path="/administration/departments" element={<PlaceholderPage title="Department Management" />} />
           </Route>
 
           <Route element={<ProtectedRoute allowedRoles={['INTERNAL_AUDITOR', 'ADMINISTRATOR']} />}>

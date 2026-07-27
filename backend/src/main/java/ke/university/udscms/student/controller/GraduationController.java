@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 5 — Graduation APIs (REG-001..REG-005).
+ * UDSCMS-009 Section 5 â€” Graduation APIs (REG-001..REG-005).
  */
 @RestController
 public class GraduationController {

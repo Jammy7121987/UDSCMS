@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Outlet, useNavigate, Link as RouterLink } from 'react-router-dom';
 import {
   AppBar, Toolbar, Typography, IconButton, Drawer, List, ListItemButton,
@@ -11,11 +11,17 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import PeopleIcon from '@mui/icons-material/People';
+import VpnKeyIcon from '@mui/icons-material/VpnKey';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+import ApartmentIcon from '@mui/icons-material/Apartment';
+import SchoolIcon from '@mui/icons-material/School';
 import { useAppDispatch, useAppSelector } from '@/hooks/redux';
 import { logout } from '@/authentication/authSlice';
 import { notificationService } from '@/services/notificationService';
 
-const DRAWER_WIDTH = 240;
+const DRAWER_WIDTH = 260;
 
 export default function AppLayout() {
   const [drawerOpen, setDrawerOpen] = useState(true);
@@ -52,7 +58,13 @@ export default function AppLayout() {
     { label: 'Import Students', icon: <AssignmentIcon />, to: '/imports/students', roles: ['REGISTRAR', 'ADMINISTRATOR'] },
     { label: 'Import Finance', icon: <AssignmentIcon />, to: '/imports/finance', roles: ['FINANCE_OFFICER', 'ADMINISTRATOR'] },
     { label: 'Reports', icon: <BarChartIcon />, to: '/reports', roles: ['REGISTRAR', 'FINANCE_OFFICER', 'DEPARTMENT_OFFICER', 'ADMINISTRATOR', 'INTERNAL_AUDITOR'] },
-    { label: 'Users', icon: <SettingsIcon />, to: '/administration/users', roles: ['ADMINISTRATOR'] },
+    { label: 'Administration', icon: <AdminPanelSettingsIcon />, to: '/administration', roles: ['ADMINISTRATOR'] },
+    { label: 'Users', icon: <PeopleIcon />, to: '/administration/users', roles: ['ADMINISTRATOR'] },
+    { label: 'Roles', icon: <AdminPanelSettingsIcon />, to: '/administration/roles', roles: ['ADMINISTRATOR'] },
+    { label: 'Permissions', icon: <VpnKeyIcon />, to: '/administration/permissions', roles: ['ADMINISTRATOR'] },
+    { label: 'Schools', icon: <AccountBalanceIcon />, to: '/administration/schools', roles: ['ADMINISTRATOR'] },
+    { label: 'Departments', icon: <ApartmentIcon />, to: '/administration/departments', roles: ['ADMINISTRATOR'] },
+    { label: 'Programmes', icon: <SchoolIcon />, to: '/administration/programmes', roles: ['ADMINISTRATOR'] },
     { label: 'Audit Log', icon: <SettingsIcon />, to: '/audit', roles: ['INTERNAL_AUDITOR', 'ADMINISTRATOR'] },
     { label: 'Notifications', icon: <NotificationsIcon />, to: '/notifications', roles: null },
     { label: 'My Profile', icon: <SettingsIcon />, to: '/settings', roles: null },

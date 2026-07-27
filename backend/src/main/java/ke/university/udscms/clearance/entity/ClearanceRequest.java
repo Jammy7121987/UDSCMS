@@ -13,7 +13,7 @@ import java.util.UUID;
 
 /**
  * Student clearance request (UDSCMS-010 Section 5, BR-003: only one active
- * request per student per cohort — enforced by the UQ_CR_STUDENT_COHORT_ACTIVE
+ * request per student per cohort â€” enforced by the UQ_CR_STUDENT_COHORT_ACTIVE
  * unique constraint and re-validated in ClearanceService).
  */
 @Entity

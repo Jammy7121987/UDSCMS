@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 4 — Student APIs (STD-001..STD-004).
+ * UDSCMS-009 Section 4 â€” Student APIs (STD-001..STD-004).
  */
 @RestController
 public class ClearanceController {

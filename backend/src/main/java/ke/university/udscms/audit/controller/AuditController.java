@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 /**
- * UDSCMS-009 Section 13 — Audit APIs (AUD-001/AUD-002), UC-021.
+ * UDSCMS-009 Section 13 â€” Audit APIs (AUD-001/AUD-002), UC-021.
  */
 @RestController
 public class AuditController {
