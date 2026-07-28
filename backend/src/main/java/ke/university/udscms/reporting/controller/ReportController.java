@@ -1,7 +1,8 @@
 package ke.university.udscms.reporting.controller;
 
-import ke.university.udscms.clearance.entity.ClearanceRequest;
-import ke.university.udscms.clearance.repository.ClearanceRequestRepository;
+import ke.university.udscms.common.dto.PageResponse;
+import ke.university.udscms.reporting.dto.AuditSummaryResponse;
+import ke.university.udscms.reporting.dto.ClearanceReportResponse;
 import ke.university.udscms.reporting.dto.DashboardResponse;
 import ke.university.udscms.reporting.dto.DepartmentPerformanceResponse;
 import ke.university.udscms.reporting.service.ReportingService;
@@ -10,6 +11,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -20,8 +22,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * UDSCMS-009 Section 12 â€” Reports API (REP-001..REP-005), FR-060
@@ -34,11 +38,9 @@ import java.util.Map;
 public class ReportController {
 
     private final ReportingService reportingService;
-    private final ClearanceRequestRepository clearanceRequestRepository;
 
-    public ReportController(ReportingService reportingService, ClearanceRequestRepository clearanceRequestRepository) {
+    public ReportController(ReportingService reportingService) {
         this.reportingService = reportingService;
-        this.clearanceRequestRepository = clearanceRequestRepository;
     }
 
     @GetMapping("/dashboard")
@@ -46,13 +48,19 @@ public class ReportController {
         return ResponseEntity.ok(reportingService.dashboard());
     }
 
+    /**
+     * REP-002 Clearance Report. Supports filtering by status and cohort,
+     * a request-date range, and standard Spring pagination/sorting
+     * (page, size, sort=field,asc|desc).
+     */
     @GetMapping("/clearance")
-    public ResponseEntity<List<ClearanceRequest>> clearanceReport(
-            @RequestParam(required = false) String status, Pageable pageable) {
-        List<ClearanceRequest> content = status != null
-                ? clearanceRequestRepository.findByCurrentStateOrderByRequestDateAsc(status, pageable).getContent()
-                : clearanceRequestRepository.findAll(pageable).getContent();
-        return ResponseEntity.ok(content);
+    public ResponseEntity<PageResponse<ClearanceReportResponse>> clearanceReport(
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) UUID cohortId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
+            Pageable pageable) {
+        return ResponseEntity.ok(reportingService.searchClearanceReport(status, cohortId, startDate, endDate, pageable));
     }
 
     @GetMapping("/departments")
@@ -63,6 +71,12 @@ public class ReportController {
     @GetMapping("/finance")
     public ResponseEntity<Map<String, Object>> financeReport() {
         return ResponseEntity.ok(reportingService.financeOutstandingSummary());
+    }
+
+    /** REP-005 Audit Report. */
+    @GetMapping("/audit")
+    public ResponseEntity<AuditSummaryResponse> auditReport() {
+        return ResponseEntity.ok(reportingService.auditSummary());
     }
 
     @GetMapping(value = "/departments/export", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

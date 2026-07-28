@@ -1,4 +1,4 @@
-﻿import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from '@/routes/ProtectedRoute';
 import AppLayout from '@/app/AppLayout';
 import LoginPage from '@/pages/LoginPage';
@@ -19,6 +19,7 @@ import PermissionManagementPage from '@/pages/PermissionManagementPage';
 import SchoolManagementPage from '@/pages/SchoolManagementPage';
 import DepartmentManagementPage from '@/pages/DepartmentManagementPage';
 import ProgrammeManagementPage from '@/pages/ProgrammeManagementPage';
+import ReportsPage from '@/pages/ReportsPage';
 import PlaceholderPage from '@/pages/PlaceholderPage';
 
 export default function App() {
@@ -60,7 +61,7 @@ export default function App() {
             <Route path="/audit" element={<AuditDashboardPage />} />
           </Route>
 
-          <Route path="/reports" element={<PlaceholderPage title="Reports" />} />
+          <Route path="/reports" element={<ReportsPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/settings" element={<UserProfilePage />} />
         </Route>
