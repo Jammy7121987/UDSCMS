@@ -26,3 +26,4 @@ backend/storage/
 # OS files
 Thumbs.db
 .DS_Store
+udscms_backup.dump
