@@ -1,0 +1,42 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: native
+  tomcat:
+    max-threads: 200
+
+udscms:
+  security:
+    jwt:
+      access-token-expiry-seconds: 3600
+      refresh-token-expiry-seconds: 604800
+    account-lockout:
+      max-failed-attempts: 5
+      lockout-duration-minutes: 30
+    password-policy:
+      min-length: 12
+      history-count: 5
+      expiry-days: 180
+
+logging:
+  level:
+    root: WARN
+    ke.university.udscms: INFO
+  file:
+    name: /var/log/udscms/application.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never

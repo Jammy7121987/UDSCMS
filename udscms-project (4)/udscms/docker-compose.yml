@@ -1,0 +1,66 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: udscms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: udscms
+      POSTGRES_USER: udscms_app
+      POSTGRES_PASSWORD: udscms_app
+    ports:
+      - "5432:5432"
+    volumes:
+      - udscms_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U udscms_app -d udscms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: udscms-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/udscms
+      DB_USERNAME: udscms_app
+      DB_PASSWORD: udscms_app
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret-in-production-minimum-256-bits-long-please}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      SMTP_HOST: ${SMTP_HOST:-mailhog}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      CERTIFICATE_STORAGE_PATH: /app/storage/certificates
+    volumes:
+      - udscms_certificates:/app/storage/certificates
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: udscms-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: udscms-mailhog
+    restart: unless-stopped
+    ports:
+      - "8025:8025" # Web UI
+      - "1025:1025" # SMTP
+
+volumes:
+  udscms_pgdata:
+  udscms_certificates:
